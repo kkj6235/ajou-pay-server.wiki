@@ -1,7 +1,6 @@
 ## Shop
 ### 매장 조회
 <details> 
-
 <summary> GET /shop </summary>
 
 #### Response
@@ -17,7 +16,9 @@
 ```
 <details>
 
+
 ### 실시간 메뉴 조회
+
 <details> 
 
 <summary> GET /shop/{shopId}/menu </summary>
