@@ -441,3 +441,51 @@
 
 ```
 </details>
+
+### 주문 상태 변경
+
+<details> 
+<summary> PATCH /admin/order </summary>
+
+#### Parameter
+**Body**
+|Param|Type|Description|
+|-|-|-|
+|orderId|string|주문 ID|
+|newStatus|string|주문 상태|
+
+```json
+{
+    "orderId" : "656bb8c3fd1861cb6fa562fa",
+    "newStatus" : "Preparing"
+}
+```
+
+#### Response
+```json
+{
+    "message": "Order status updated",
+    "order": {
+        "_id": "656bb8c3fd1861cb6fa562fa",
+        "userId": "656b8ec725f8b6df24ab910c",
+        "shopId": 3,
+        "items": [
+            {
+                "menuId": "6562292377dd1a645a7e960a",
+                "quantity": 2
+            },
+            {
+                "menuId": "6562292377dd1a645a7e9609",
+                "quantity": 1
+            }
+        ],
+        "paymentMethod": "MONEY",
+        "waitingCount": 39,
+        "takeout": true,
+        "totalPrice": 22000,
+        "createdTime": "2023-12-02T23:07:47.000Z",
+        "status": "Preparing"
+    }
+}
+```
+</details>
