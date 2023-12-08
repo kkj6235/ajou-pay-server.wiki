@@ -4,10 +4,10 @@
 <details>
 <summary>
 `GET` **/shop**
-#### Response
-`<details>
-<summary>
 
+`<details>
+
+#### Response
 ```json
 { 
 "_id": 2, 
