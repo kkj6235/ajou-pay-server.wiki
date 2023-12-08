@@ -4,6 +4,7 @@
 
 <summary> GET **/shop** </summary>
 
+**/shop**
 
 #### Response
 ```json
