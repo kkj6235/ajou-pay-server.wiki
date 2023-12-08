@@ -2,9 +2,7 @@
 ### 매장 조회
 <details> 
 
-<summary> GET **/shop** </summary>
-
-**/shop**
+<summary> GET /shop </summary>
 
 #### Response
 ```json
