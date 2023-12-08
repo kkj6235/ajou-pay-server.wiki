@@ -23,7 +23,7 @@
 
 <summary> GET /shop/{shopId}/menu </summary>
 
-#### Parameters
+#### Parameter
 **Path**
 
 |Param|Type|Description|
@@ -194,3 +194,250 @@
 ```
 </details>
 
+## Menu
+
+### 전체 메뉴 조회
+<details> 
+<summary> GET /menu </summary>
+
+#### Response
+```json
+{
+        "_id": "6562292377dd1a645a7e95cc",
+        "name": "공기밥",
+        "price": 1000,
+        "image": "https://git.ajou.ac.kr/ajou-pay/jj-s3/-/raw/main/paldal/%EA%B3%B5%EA%B8%B0%EB%B0%A5.jpg?ref_type=heads",
+        "soldout": false,
+        "shopId": 0
+},
+
+{
+    "_id": "6562292377dd1a645a7e95de",
+    "name": "김치전골",
+    "price": 5000,
+    "image": "https://git.ajou.ac.kr/ajou-pay/jj-s3/-/raw/main/dasan/%EA%B9%80%EC%B9%98%EC%A0%84%EA%B3%A8.jpg?ref_type=heads",
+    "soldout": false,
+    "shopId": 1
+}
+.....
+
+```
+</details>
+
+### 특정 메뉴 조회
+<details> 
+<summary> GET /menu/{menuId} </summary>
+
+#### Parameter
+**Path**
+
+|Param|Type|Description|
+|-|-|-|
+|menuId|string|메뉴 ID|
+
+#### Response
+```json
+{
+    "_id": "6562292377dd1a645a7e95de",
+    "name": "김치전골",
+    "price": 5000,
+    "image": "https://git.ajou.ac.kr/ajou-pay/jj-s3/-/raw/main/dasan/%EA%B9%80%EC%B9%98%EC%A0%84%EA%B3%A8.jpg?ref_type=heads",
+    "soldout": false,
+    "shopId": 1
+}
+```
+</details>
+
+## User
+
+### 유저 로그인
+<details> 
+<summary> POST /user/login </summary>
+
+#### Parameter
+**Body**
+|Param|Type|Description|
+|-|-|-|
+|loginId|string|로그인 ID|
+|password|string|비밀번호|
+
+```json
+{
+"loginId":"mmmm",
+"password":"9101112"
+}
+```
+
+#### Response
+```json
+{
+    "createdDate": "2023-11-30T06:30:48.421Z",
+    "email": "mmmm@ajou.ac.kr",
+    "loginId": "mmmm",
+    "name": "이민서",
+    "phone": "010-3564-5789",
+    "status": true,
+    "_id": "65682c189b8337cacb31e00a",
+    "role": {
+        "isAdmin": false
+    }
+}
+```
+</details>
+
+
+### 유저 회원가입
+<details> 
+<summary> POST /user/register </summary>
+
+#### Parameter
+**Body**
+|Param|Type|Description|
+|-|-|-|
+|loginId|string|로그인 ID|
+|name|string|이름|
+|password|string|비밀번호|
+|phone|string|휴대폰 번호|
+|email|string|이메일 주소|
+
+```json
+{
+    "loginId" : "mmm4"
+    "name": "이민구",
+    "password":"9101112",
+    "phone":"010-3564-5789",
+    "email":"mmmm4@ajou.ac.kr"
+}
+
+```
+
+#### Response
+```json
+{
+    "createdDate": "2023-12-06T13:48:53.508Z",
+    "email": "mmmm4@ajou.ac.kr",
+    "loginId": "mmmm4",
+    "name": "이민구",
+    "phone": "010-3564-5789",
+    "status": true,
+    "_id": "65707bc54e799a15385860aa",
+    "role": {
+        "isAdmin": false
+    }
+}
+```
+</details>
+
+### 유저 정보 업데이트
+<details> 
+<summary> POST /user/{userId} </summary>
+
+#### Parameter
+**Path**
+|Param|Type|Description|
+|-|-|-|
+|userId|string|유저 ID|
+
+**Body**
+|Param|Type|Description|
+|-|-|-|
+|name|string|이름|
+|password|string|비밀번호|
+|phone|string|휴대폰 번호|
+|email|string|이메일 주소|
+
+```json
+{
+"name":"이민구",
+"password":"9101112",
+"phone":"010-3564-5789",
+"email":"mmmm4@ajou.ac.kr"
+}
+
+```
+
+#### Response
+```json
+{
+    "createdDate": "2023-12-06T16:11:13.996Z",
+    "email": "mmmm4@ajou.ac.kr",
+    "loginId": "mmm4",
+    "name": "이민구",
+    "phone": "010-3564-5789",
+    "status": true,
+    "_id": "65709d214e799a15385860ae",
+    "role": {
+        "isAdmin": false
+    }
+}
+
+```
+</details>
+
+### 유저 로그아웃
+<details> 
+<summary> GET /user/logout </summary>
+
+#### Response
+```json
+{
+    "message": "Logout successful."
+}
+```
+</details>
+
+## Admin
+
+### 가게 주문정보 조회
+<details> 
+<summary> GET /admin/order </summary>
+
+#### Response
+```json
+[
+    {
+        "_id": "656bb8c3fd1861cb6fa562fa",
+        "userId": "656b8ec725f8b6df24ab910c",
+        "shopId": 3,
+        "items": [
+            {
+                "menuId": "6562292377dd1a645a7e960a",
+                "quantity": 2
+            },
+            {
+                "menuId": "6562292377dd1a645a7e9609",
+                "quantity": 1
+            }
+        ],
+        "paymentMethod": "MONEY",
+        "waitingCount": 39,
+        "takeout": true,
+        "totalPrice": 22000,
+        "createdTime": "2023-12-02T23:07:47.000Z",
+        "status": "Preparing"
+    },
+    {
+        "_id": "656bb9dafd1861cb6fa56304",
+        "userId": "656b8ec725f8b6df24ab910c",
+        "shopId": 3,
+        "items": [
+            {
+                "menuId": "6562292377dd1a645a7e960a",
+                "quantity": 3
+            },
+            {
+                "menuId": "6562292377dd1a645a7e9609",
+                "quantity": 2
+            }
+        ],
+        "paymentMethod": "MONEY",
+        "waitingCount": 40,
+        "takeout": true,
+        "totalPrice": 36500,
+        "createdTime": "2023-12-02T23:12:26.000Z",
+        "status": "Pending"
+    }
+]
+
+```
+</details>
