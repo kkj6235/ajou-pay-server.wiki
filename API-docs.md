@@ -21,18 +21,10 @@
 <details> 
 
 <summary> GET /shop/{shopId}/menu </summary>
+
 #### Parameters
 **Path**
-<html>
-<body>
-<!--StartFragment--><ul><li dir="auto">
-P
---
 
-
-</li></ul><!--EndFragment-->
-</body>
-</html>
 #### Response
 ```json
 { 
@@ -45,15 +37,4 @@ P
 }
 ```
 <details>
-
-<details>
-<summary>
-
-<table>
-<tr>
-<th>P</th>
-</tr>
-</table>
-
-</summary></details>
 
