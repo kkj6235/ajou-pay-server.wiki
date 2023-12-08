@@ -1,7 +1,6 @@
 ## Shop
 ### 매장 조회
-<details>
-`GET` **/shop**
+<details> `GET` **/shop**
 #### Response
 ```json
 { 
