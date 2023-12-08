@@ -1,8 +1,6 @@
 ## Shop
 ### 매장 조회
-
 <details>
-<summary>
 `GET` **/shop**
 #### Response
 ```json
@@ -15,9 +13,4 @@
 "location": "매장위치" 
 }
 ```
-
-</summary></details>
-
-`
-</summary></details>
-
+<details>
