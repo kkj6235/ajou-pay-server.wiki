@@ -4,9 +4,6 @@
 <details>
 <summary>
 `GET` **/shop**
-
-`<details>
-
 #### Response
 ```json
 { 
